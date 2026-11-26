@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CritiqueLab AI — Project Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Marcellus&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Orches-inspired Editorial Palette */
+      --paper: #fbf5f0;
+      --paper-alt: #f4ebe4;
+      --surface: #ffffff;
+      --blush: #f2cfc2;
+      --blush-soft: #f8e5dd;
+      --ochre: #d89624;
+      --ochre-deep: #bd7f16;
+      --ochre-soft: #f7e6c4;
+      --teal: #22535c;
+      --teal-soft: #e4eeef;
+      --rose: #b8737b;
+      --rose-soft: #f6e6e8;
+      --terracotta: #c85234;
+      --sand: #cbb9a9;
+
+      --ink: #181512;
+      --ink-secondary: #4e463f;
+      --ink-muted: #7f746a;
+      --hairline: #dfd4ca;
+      --hairline-strong: #c8b9ac;
+
+      --font-display: "Marcellus", "Optima", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --max-w: 1120px;
+      --rail-w: 148px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #e9e2dc;
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 80;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ochre);
+      transition: width 0.1s ease-out;
+    }
+
+    /* Minimal Editorial Topbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(251, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .navbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-bar {
+      width: 18px;
+      height: 18px;
+      background: var(--ochre);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      border-bottom-color: var(--ochre);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-ochre {
+      border-color: var(--ochre);
+      background: var(--ochre);
+      color: #fff;
+    }
+
+    .btn-ochre:hover {
+      background: var(--ochre-deep);
+      border-color: var(--ochre-deep);
+      color: #fff;
+    }
+
+    /* Editorial Deck Wrapper */
+    main {
+      max-width: var(--max-w);
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Slide Sheet Architecture (matching Orches template) */
+    .sheet {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 12px 32px rgba(24, 21, 18, 0.06);
+      display: grid;
+      grid-template-columns: var(--rail-w) 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet.sheet-white {
+      background: var(--surface);
+    }
+
+    .sheet-rail {
+      border-right: 1px solid var(--hairline);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .sheet-rail.rail-ochre {
+      background: var(--ochre);
+      border-right-color: var(--ochre);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .sheet-rail.rail-teal {
+      background: var(--teal);
+      border-right-color: var(--teal);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .sheet-rail.rail-blush {
+      background: var(--blush);
+      border-right-color: var(--hairline);
+      color: var(--ink);
+    }
+
+    .rail-brand {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .rail-caption {
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: inherit;
+      opacity: 0.78;
+      margin: auto 0;
+      padding: 24px 0;
+    }
+
+    .rail-num {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+
+    .sheet-body {
+      padding: 40px 44px;
+      min-width: 0;
+    }
+
+    /* HERO SHEET (Orches Signature Split Blush + Ochre Block, Zero Images) */
+    .hero-sheet {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 14px 36px rgba(24, 21, 18, 0.08);
+      overflow: hidden;
+    }
+
+    .hero-banner {
+      display: grid;
+      grid-template-columns: var(--rail-w) 1fr;
+    }
+
+    .hero-left-panel {
+      background: var(--teal);
+      color: #fbf5f0;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-right-split {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-blush-band {
+      background: var(--blush);
+      padding: 26px 44px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .mood-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mood-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hero-meta-line {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .hero-ochre-band {
+      background: var(--ochre);
+      padding: 40px 44px 38px;
+      position: relative;
+    }
+
+    .hero-ochre-band h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-subline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid rgba(24, 21, 18, 0.22);
+      padding-top: 14px;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .hero-subline em {
+      font-style: normal;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-summary-strip {
+      display: grid;
+      grid-template-columns: var(--rail-w) 1fr;
+      background: var(--paper);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .hero-summary-content {
+      padding: 34px 44px 38px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ochre-deep);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .lead-para {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--ink);
+      max-width: 74ch;
+    }
+
+    .status-callout {
+      margin-top: 22px;
+      padding: 15px 20px;
+      background: var(--blush-soft);
+      border-left: 4px solid var(--ochre);
+      font-size: 0.9rem;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .section-tag {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Editorial Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+
+    .grid-3 > .ed-col {
+      padding: 26px 24px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grid-3 > .ed-col:last-child {
+      border-right: none;
+    }
+
+    .problem-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--ochre);
+      margin-bottom: 14px;
+    }
+
+    .ed-col p {
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: inline-flex;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper-alt);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .steps-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: baseline;
+      gap: 12px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    .step-badge {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ochre-deep);
+    }
+
+    .bullet-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .bullet-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      align-items: baseline;
+      gap: 10px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    .bullet-square {
+      width: 7px;
+      height: 7px;
+      background: var(--ochre);
+      display: inline-block;
+      transform: translateY(-2px);
+    }
+
+    /* Sample Dialogue Block */
+    .exchange-box {
+      margin-top: 28px;
+      background: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      padding: 26px 28px;
+    }
+
+    .exchange-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .exchange-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .exchange-sub {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink-muted);
+      margin-left: 8px;
+    }
+
+    .dialogue {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 15px 18px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .msg.hidden-turn {
+      display: none;
+    }
+
+    .msg.student {
+      align-self: flex-end;
+      background: var(--blush-soft);
+      border: 1px solid var(--blush);
+      border-right: 3px solid var(--rose);
+      color: var(--ink);
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--teal);
+      color: var(--ink);
+    }
+
+    .msg-role {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Editorial Badges (Sharp Geometric) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .tag-teal {
+      background: var(--teal-soft);
+      border-color: rgba(34, 83, 92, 0.3);
+      color: var(--teal);
+    }
+
+    .tag-ochre {
+      background: var(--ochre-soft);
+      border-color: rgba(216, 150, 36, 0.45);
+      color: #7c5106;
+    }
+
+    .tag-rose {
+      background: var(--rose-soft);
+      border-color: rgba(184, 115, 123, 0.4);
+      color: #7d363e;
+    }
+
+    .tag-ink {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-teal { background: var(--teal); }
+    .dot-ochre { background: var(--ochre); }
+    .dot-rose { background: var(--terracotta); }
+
+    /* Tables */
+    .table-wrap {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--paper-alt);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #fdfaf7;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .tech-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--paper-alt);
+      border-left: 3px solid var(--teal);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Constraints Grid */
+    .constraint-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--ochre);
+      padding: 20px 22px;
+    }
+
+    .constraint-card:nth-child(even) {
+      border-top-color: var(--teal);
+    }
+
+    .constraint-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .constraint-card p {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Practice Analysis */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .analysis-card {
+      padding: 22px 24px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+
+    .analysis-card.warn {
+      background: var(--blush-soft);
+      border-color: var(--blush);
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .analysis-card.good {
+      background: var(--teal-soft);
+      border-color: rgba(34, 83, 92, 0.25);
+      border-left: 4px solid var(--teal);
+    }
+
+    .analysis-card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .option-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .option-col-highlight {
+      background: var(--ochre-soft) !important;
+    }
+
+    .option-col-highlight-a {
+      background: var(--teal-soft) !important;
+    }
+
+    .gdpr-note {
+      margin-top: 18px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--rose);
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .route-callout {
+      margin-top: 16px;
+      padding: 18px 22px;
+      background: var(--teal);
+      color: #fbf5f0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .route-callout strong {
+      color: #f7cf86;
+      letter-spacing: 0.04em;
+    }
+
+    /* Interactive Checklist */
+    .checklist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--paper-alt);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .checklist-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ochre);
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--hairline);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.93rem;
+      color: var(--ink);
+      transition: background 0.15s;
+    }
+
+    .checklist label:hover {
+      background: var(--paper-alt);
+    }
+
+    .checklist label.checked {
+      background: var(--ochre-soft);
+      color: var(--ink-secondary);
+    }
+
+    .checklist label.checked span {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 4px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      :root {
+        --rail-w: 110px;
+      }
+      .sheet-body,
+      .hero-summary-content,
+      .hero-blush-band,
+      .hero-ochre-band {
+        padding-left: 26px;
+        padding-right: 26px;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 > .ed-col {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .grid-3 > .ed-col:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        background: var(--paper);
+      }
+      main {
+        margin: 0 auto 40px;
+        padding: 16px 14px;
+        gap: 18px;
+      }
+      .sheet,
+      .hero-banner,
+      .hero-summary-strip {
+        grid-template-columns: 1fr;
+      }
+      .sheet-rail,
+      .hero-left-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        flex-direction: row;
+        align-items: center;
+        padding: 12px 18px;
+      }
+      .rail-caption {
+        display: none;
+      }
+      .sheet-body,
+      .hero-summary-content,
+      .hero-blush-band,
+      .hero-ochre-band {
+        padding: 24px 18px;
+      }
+      .grid-2,
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .msg {
+        max-width: 100%;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      .navbar, .progress-track, .tabs-bar, .filter-bar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+        gap: 16px;
+      }
+      .sheet, .hero-sheet {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 16px;
+      }
+      .msg.hidden-turn {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="readProgress"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-bar" aria-hidden="true"></span>
+        <span>CritiqueLab AI</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#problem">Problem</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#audience">Audience</a>
+        <a href="#built">Built</a>
+        <a href="#constraints">Constraints</a>
+        <a href="#in-practice">Options</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn no-print" type="button" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Slide 01: Editorial Hero -->
+    <div class="hero-sheet">
+      <div class="hero-banner">
+        <div class="hero-left-panel">
+          <span class="rail-brand">CritiqueLab</span>
+          <span class="rail-caption">Project Summary<br />Pre-Pilot Brief</span>
+          <span class="rail-num">01</span>
+        </div>
+        <div class="hero-right-split">
+          <div class="hero-blush-band">
+            <div class="mood-dots" aria-hidden="true">
+              <span class="mood-dot" style="background: var(--rose);"></span>
+              <span class="mood-dot" style="background: #d9a194;"></span>
+              <span class="mood-dot" style="background: var(--sand);"></span>
+              <span class="mood-dot" style="background: var(--teal);"></span>
+            </div>
+          </div>
+          <div class="hero-ochre-band">
+            <h1>CritiqueLab AI</h1>
+            <div class="hero-subline">
+              <em>Project Summary</em>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-summary-strip">
+        <div class="sheet-rail">
+          <span class="rail-brand">Overview</span>
+          <span class="rail-num">—</span>
+        </div>
+        <div class="hero-summary-content">
+          <div class="eyebrow">In one paragraph</div>
+          <p class="lead-para">
+            CritiqueLab AI is a web tool that helps students think more critically about their coursework instead of writing it for them. A student submits a draft. The tool flags weak or unsupported claims and asks the kind of probing questions a lecturer would ask in a one-to-one feedback session. The student defends or revises their own work, and the tool keeps a record of that process. The goal is better student reasoning and a lighter feedback load for lecturers. The pilot subject is final-year (Year 3) Marketing Management.
+          </p>
+          <div class="status-callout" role="note">
+            <span class="dot dot-ochre" style="margin-top: 8px;"></span>
+            <div>
+              <strong>Status:</strong> a working prototype exists. No students have used it yet. Figures shown inside the prototype are illustrative demo data.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 02: The problem it addresses -->
+    <section id="problem" class="sheet sheet-white">
+      <div class="sheet-rail rail-ochre">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Break Section<br />Why this tool<br />is needed</span>
+        <span class="rail-num">02</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>The problem it addresses</h2>
+          <span class="section-tag">3 Core Challenges</span>
+        </div>
+        <div class="grid-3">
+          <article class="ed-col">
+            <div class="problem-num">01</div>
+            <h3>Students skip the thinking</h3>
+            <p>
+              General AI assistants will write essays, fill in SWOT tables and suggest strategies on request, so students can avoid the analysis the coursework is meant to build.
+            </p>
+          </article>
+          <article class="ed-col">
+            <div class="problem-num">02</div>
+            <h3>Polished writing hides weak reasoning</h3>
+            <p>
+              Fluent text can disguise basic errors, such as treating a statistic as a consumer insight or pairing luxury positioning with heavy discounting.
+            </p>
+          </article>
+          <article class="ed-col">
+            <div class="problem-num">03</div>
+            <h3>Lecturers only see the final text</h3>
+            <p>
+              A submission doesn't show whether the student tested and defended their ideas, and giving individual feedback on every draft is impractical with large classes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 03: How it works -->
+    <section id="how-it-works" class="sheet">
+      <div class="sheet-rail">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Workflow &amp;<br />Socratic Tone</span>
+        <span class="rail-num">03</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>How it works</h2>
+          <span class="section-tag">Student &amp; Lecturer Flow</span>
+        </div>
+
+        <div class="tabs-bar no-print" role="tablist" aria-label="Workflow views">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="students">For students</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="lecturers">For lecturers</button>
+        </div>
+
+        <div id="tab-students" class="tab-panel active" role="tabpanel">
+          <ol class="steps-list">
+            <li>
+              <span class="step-badge">01</span>
+              <span>Write or paste a draft for one of the nine course topics (e.g. segmentation, the marketing mix, consumer behaviour).</span>
+            </li>
+            <li>
+              <span class="step-badge">02</span>
+              <span>The tool highlights sentences with problems: unsupported assumptions, missing evidence, misused frameworks, or contradictions with other sections.</span>
+            </li>
+            <li>
+              <span class="step-badge">03</span>
+              <span>The student answers the tool's questions in a short dialogue. It challenges, probes and occasionally explains a concept, but it never writes the answer.</span>
+            </li>
+            <li>
+              <span class="step-badge">04</span>
+              <span>The student records what changed their mind, revises the sentence, and can export a progress report of the whole process.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div id="tab-lecturers" class="tab-panel" role="tabpanel">
+          <ul class="bullet-list">
+            <li>
+              <span class="bullet-square"></span>
+              <span>A class overview of common weaknesses ("blindspots") and progress by topic.</span>
+            </li>
+            <li>
+              <span class="bullet-square"></span>
+              <span>A per-student timeline of drafts, challenges, reflections and revisions.</span>
+            </li>
+            <li>
+              <span class="bullet-square"></span>
+              <span>Settings for how hard the tool pushes (foundational, standard, or viva-style).</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sample Exchange -->
+        <div class="exchange-box">
+          <div class="exchange-header">
+            <div>
+              <span class="exchange-title">The tone it aims for</span>
+              <span class="exchange-sub">(an exchange from the brief)</span>
+            </div>
+            <div class="no-print">
+              <button class="btn" type="button" id="replayExchangeBtn">Step through exchange</button>
+            </div>
+          </div>
+          <div class="dialogue" id="exchangeDialogue">
+            <div class="msg student" data-turn="1">
+              <div class="msg-role">Student</div>
+              I recommend targeting Generation Z because they are highly active on social media.
+            </div>
+            <div class="msg ai" data-turn="2">
+              <div class="msg-role">CritiqueLab <span class="tag tag-ochre">Challenge</span></div>
+              You've identified social media usage as a reason for targeting Generation Z. However, why does high social media usage necessarily translate into purchasing behaviour for this particular product?
+            </div>
+            <div class="msg student" data-turn="3">
+              <div class="msg-role">Student</div>
+              I suppose I need to investigate whether social media engagement actually influences purchasing decisions within this market.
+            </div>
+            <div class="msg ai" data-turn="4">
+              <div class="msg-role">CritiqueLab <span class="tag tag-teal">Probe</span></div>
+              Good observation. What research or evidence could you use to establish that relationship? Are there other demographic groups you should consider?
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 04: Who it is for -->
+    <section id="audience" class="sheet sheet-white">
+      <div class="sheet-rail rail-blush">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Stakeholders<br />&amp; Timing</span>
+        <span class="rail-num">04</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>Who it is for</h2>
+          <span class="section-tag">Audience Matrix</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Audience</th>
+                <th>What they get</th>
+                <th style="width: 24%;">When</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Students</strong> <span style="color: var(--ink-muted);">(primary)</span></td>
+                <td>An always-available practice "viva" that catches reasoning gaps before grading</td>
+                <td><span class="tag tag-teal">Pilot</span></td>
+              </tr>
+              <tr>
+                <td><strong>Lecturers</strong> <span style="color: var(--ink-muted);">(secondary)</span></td>
+                <td>Visibility of each student's reasoning, plus cohort-wide weak spots</td>
+                <td><span class="tag tag-teal">Pilot</span></td>
+              </tr>
+              <tr>
+                <td><strong>Employers / training teams</strong></td>
+                <td>Strategic-thinking training</td>
+                <td><span class="tag">Possible future direction only</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 05: What has been built -->
+    <section id="built" class="sheet">
+      <div class="sheet-rail">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Prototype<br />Inventory</span>
+        <span class="rail-num">05</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>What has been built</h2>
+          <span class="section-tag">Filter by status</span>
+        </div>
+
+        <div class="filter-bar no-print" role="group" aria-label="Filter built areas">
+          <button class="filter-chip active" type="button" data-filter="all">All (9)</button>
+          <button class="filter-chip" type="button" data-filter="done">Done</button>
+          <button class="filter-chip" type="button" data-filter="caveat">Needs review / caveats</button>
+          <button class="filter-chip" type="button" data-filter="missing">Not built</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="builtTable">
+            <thead>
+              <tr>
+                <th style="width: 52%;">Area</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="done">
+                <td>Student workspace (draft, highlighted claims, dialogue, revision, report export)</td>
+                <td><span class="tag tag-teal"><span class="dot dot-teal"></span> Done</span></td>
+              </tr>
+              <tr data-status="caveat">
+                <td>Lecturer dashboard (class overview, student timelines, settings)</td>
+                <td><span class="tag tag-ochre"><span class="dot dot-ochre"></span> Done, but data is stored only in each user's browser</span></td>
+              </tr>
+              <tr data-status="done">
+                <td>Built-in question engine (rule-based, needs no AI service and costs nothing)</td>
+                <td><span class="tag tag-teal"><span class="dot dot-teal"></span> Done</span></td>
+              </tr>
+              <tr data-status="caveat">
+                <td>Optional connection to paid AI models (Anthropic, OpenAI, Google)</td>
+                <td><span class="tag tag-ochre"><span class="dot dot-ochre"></span> Built, but unusable at €0</span></td>
+              </tr>
+              <tr data-status="caveat">
+                <td>Safeguards against the tool writing coursework</td>
+                <td>
+                  <span class="tag tag-teal"><span class="dot dot-teal"></span> Built</span>
+                  <span style="display: block; margin-top: 6px; font-size: 0.85rem; color: var(--ink-secondary);">
+                    Offline test: 38 of 66 "write it for me" attempts caught at the first filter, and no false alarms on 18 normal questions.
+                  </span>
+                </td>
+              </tr>
+              <tr data-status="caveat">
+                <td>Marketing Management course content (9 topics)</td>
+                <td><span class="tag tag-ochre"><span class="dot dot-ochre"></span> Drafted; needs lecturer review</span></td>
+              </tr>
+              <tr data-status="done">
+                <td>Guided demo tour</td>
+                <td><span class="tag tag-teal"><span class="dot dot-teal"></span> Done</span></td>
+              </tr>
+              <tr data-status="done">
+                <td>Automated tests</td>
+                <td><span class="tag tag-teal"><span class="dot dot-teal"></span> 41 passing</span></td>
+              </tr>
+              <tr data-status="missing">
+                <td>Student logins, central storage</td>
+                <td><span class="tag tag-rose"><span class="dot dot-rose"></span> Not built</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tech-note">
+          <strong>Technology:</strong> Next.js and TypeScript web app. Course content lives in editable JSON files, so other subjects can be added later without rewriting the engine.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 06: Constraints from the client -->
+    <section id="constraints" class="sheet sheet-white">
+      <div class="sheet-rail rail-teal">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Client Brief<br />November 2026</span>
+        <span class="rail-num">06</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>Constraints from the client</h2>
+          <span class="section-tag">November 2026</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="constraint-card">
+            <strong>Budget is €0</strong>
+            <p>The university has no funding for the project, so paid AI services and paid hosting are ruled out.</p>
+          </div>
+          <div class="constraint-card">
+            <strong>No existing or past student data</strong>
+            <p>May not be used, for GDPR reasons. Only new work that students submit themselves.</p>
+          </div>
+          <div class="constraint-card">
+            <strong>Login</strong>
+            <p>The client proposes Google sign-in with students' own Google accounts instead of university accounts. Students would be told about this in the cookie and privacy policy.</p>
+          </div>
+          <div class="constraint-card">
+            <strong>AI</strong>
+            <p>Every student has free Microsoft Copilot through their university account. The client wants to use it as the AI behind the tool.</p>
+          </div>
+          <div class="constraint-card">
+            <strong>Purpose</strong>
+            <p>Guide students and make them think critically, not give them answers. The tool should work like a lecturer giving feedback and make the lecturer's job easier.</p>
+          </div>
+          <div class="constraint-card">
+            <strong>Submission</strong>
+            <p>Students will submit their work into the tool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 07: What the constraints mean in practice -->
+    <section id="in-practice" class="sheet">
+      <div class="sheet-rail">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Practical<br />Implications &amp;<br />Options</span>
+        <span class="rail-num">07</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>What the constraints mean in practice</h2>
+          <span class="section-tag">Option A vs. Option B</span>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-card warn">
+            <h3>Free Copilot cannot be the tool's backend</h3>
+            <p>
+              The free Copilot Chat that students have has no programming interface (API), so CritiqueLab cannot send it a draft and receive a reply automatically. Copilot can only be used by a student copying text between the two. That makes it unenforceable: CritiqueLab cannot stop Copilot from writing the work.
+            </p>
+          </div>
+          <div class="analysis-card good">
+            <h3>The built-in engine already works at €0</h3>
+            <p>
+              It asks questions written by the course team and cannot write coursework. For the pilot, it is the realistic engine. Copilot becomes an optional, declared extra that students can use for deeper discussion.
+            </p>
+          </div>
+        </div>
+
+        <div class="option-selector">
+          <h3 style="margin-bottom: 0;">Storage and login: two options to decide between</h3>
+          <div class="no-print" style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="filter-chip" type="button" data-highlight-option="a">Option A</button>
+            <button class="filter-chip active" type="button" data-highlight-option="b">Option B (Proposed)</button>
+            <button class="filter-chip" type="button" data-highlight-option="none">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="optionsTable">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Dimension</th>
+                <th data-col="a" style="width: 38%;">
+                  Option A: Portal with login
+                  <span style="display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink-muted);">(closest to the client's plan)</span>
+                </th>
+                <th data-col="b" class="option-col-highlight" style="width: 38%;">
+                  Option B: Browser-only
+                  <span style="display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: #7c5106;">(simplest at €0 · proposed first)</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>How students sign in</strong></td>
+                <td data-col="a">Google account</td>
+                <td data-col="b" class="option-col-highlight">No sign-in</td>
+              </tr>
+              <tr>
+                <td><strong>Where work is stored</strong></td>
+                <td data-col="a">Central database (free tier of a hosted service)</td>
+                <td data-col="b" class="option-col-highlight">Only in the student's browser</td>
+              </tr>
+              <tr>
+                <td><strong>How the lecturer sees the work</strong></td>
+                <td data-col="a">Directly in the dashboard</td>
+                <td data-col="b" class="option-col-highlight">Student exports a report and submits it with their coursework; the lecturer loads the reports into the dashboard</td>
+              </tr>
+              <tr>
+                <td><strong>Cost</strong></td>
+                <td data-col="a">€0 within free-tier limits</td>
+                <td data-col="b" class="option-col-highlight">€0</td>
+              </tr>
+              <tr>
+                <td><strong>GDPR work needed</strong></td>
+                <td data-col="a">Higher: the tool stores personal data centrally</td>
+                <td data-col="b" class="option-col-highlight">Lower: the tool stores no student data itself</td>
+              </tr>
+              <tr>
+                <td><strong>Build effort</strong></td>
+                <td data-col="a">Larger (login, database, access control)</td>
+                <td data-col="b" class="option-col-highlight">Small</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gdpr-note">
+          <strong>GDPR note:</strong> Under either option, a cookie and privacy notice alone does not satisfy GDPR. The university's Data Protection Officer still needs to approve the lawful basis, where data is stored, how long it is kept, and who can see it. Google sign-in also means using students' personal accounts, which the DPO should review specifically.
+        </div>
+
+        <div class="route-callout">
+          <strong>Proposed route:</strong> run the first pilot on Option B, which can be ready quickly with almost no new build. Then move to Option A if the pilot shows value and the DPO approves. All existing work carries over to both options.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 08: Before students can use it -->
+    <section id="checklist" class="sheet sheet-white">
+      <div class="sheet-rail rail-ochre">
+        <span class="rail-brand">CritiqueLab</span>
+        <span class="rail-caption">Next Actions<br />Pre-Pilot Gate</span>
+        <span class="rail-num">08</span>
+      </div>
+      <div class="sheet-body">
+        <div class="section-header">
+          <h2>Before students can use it</h2>
+          <span class="section-tag" id="checklistCounter">0 of 6 complete</span>
+        </div>
+
+        <div class="checklist-top">
+          <span style="font-size: 0.86rem; color: var(--ink-muted);">Interactive pre-pilot checklist (saved locally in this browser)</span>
+          <button class="btn no-print" type="button" id="resetChecklistBtn">Reset</button>
+        </div>
+        <div class="checklist-progress-bar" aria-hidden="true">
+          <div class="checklist-progress-fill" id="checklistProgressFill"></div>
+        </div>
+
+        <ul class="checklist" id="prePilotChecklist">
+          <li>
+            <label>
+              <input type="checkbox" data-item="opt" />
+              <span>Client chooses Option A or B</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="syllabus" />
+              <span>Lecturer confirms the module code and reviews the nine topics and the course content</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="copilot" />
+              <span>University IT confirms what Copilot allows (e.g. whether a shared CritiqueLab Copilot agent can be set up)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="dpo" />
+              <span>Data Protection Officer signs off (data protection assessment, privacy notice, retention)</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="eval" />
+              <span>Agree how the pilot is evaluated: independent rubric marking, and an unaided final task or short viva</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="assessment" />
+              <span>Agree whether the progress report forms part of the assessed submission</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>CritiqueLab AI · Project Summary</span>
+    <span>Last updated 26 November 2026</span>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Reading progress bar
+      const readProgress = document.getElementById("readProgress");
+      function updateReadProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        readProgress.style.width = pct + "%";
+      }
+      window.addEventListener("scroll", updateReadProgress, { passive: true });
+      updateReadProgress();
+
+      // 2. Active navigation highlight on scroll
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = "#" + entry.target.id;
+                navLinks.forEach((link) => {
+                  link.classList.toggle("active", link.getAttribute("href") === id);
+                });
+              }
+            });
+          },
+          { rootMargin: "-25% 0px -65% 0px" }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      // 3. How it works tabs (Students / Lecturers)
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach((b) => {
+            const isTarget = b === btn;
+            b.classList.toggle("active", isTarget);
+            b.setAttribute("aria-selected", String(isTarget));
+          });
+          document.querySelectorAll(".tab-panel").forEach((panel) => {
+            panel.classList.toggle("active", panel.id === "tab-" + target);
+          });
+        });
+      });
+
+      // 4. Step-through sample exchange replay
+      const replayBtn = document.getElementById("replayExchangeBtn");
+      const turns = Array.from(document.querySelectorAll("#exchangeDialogue .msg"));
+      let stepIndex = turns.length;
+
+      replayBtn.addEventListener("click", () => {
+        if (stepIndex >= turns.length) {
+          stepIndex = 1;
+          turns.forEach((t, idx) => t.classList.toggle("hidden-turn", idx >= stepIndex));
+          replayBtn.textContent = "Next reply (1/4)";
+        } else {
+          stepIndex += 1;
+          turns.forEach((t, idx) => t.classList.toggle("hidden-turn", idx >= stepIndex));
+          if (stepIndex >= turns.length) {
+            replayBtn.textContent = "Step through exchange";
+          } else {
+            replayBtn.textContent = `Next reply (${stepIndex}/${turns.length})`;
+          }
+        }
+      });
+
+      // 5. Filter "What has been built" table
+      const filterChips = document.querySelectorAll(".filter-chip[data-filter]");
+      const builtRows = document.querySelectorAll("#builtTable tbody tr");
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const filter = chip.getAttribute("data-filter");
+          filterChips.forEach((c) => c.classList.toggle("active", c === chip));
+          builtRows.forEach((row) => {
+            const status = row.getAttribute("data-status");
+            row.style.display = filter === "all" || status === filter ? "" : "none";
+          });
+        });
+      });
+
+      // 6. Highlight Option A / Option B comparison column
+      const optButtons = document.querySelectorAll("[data-highlight-option]");
+      const optCellsA = document.querySelectorAll('#optionsTable [data-col="a"]');
+      const optCellsB = document.querySelectorAll('#optionsTable [data-col="b"]');
+
+      optButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const choice = btn.getAttribute("data-highlight-option");
+          optButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          optCellsA.forEach((c) => c.classList.toggle("option-col-highlight-a", choice === "a"));
+          optCellsB.forEach((c) => c.classList.toggle("option-col-highlight", choice === "b"));
+        });
+      });
+
+      // 7. Persistent interactive pre-pilot checklist
+      const STORAGE_KEY = "critiquelab:summary-checklist:v1";
+      const checkboxes = Array.from(document.querySelectorAll('#prePilotChecklist input[type="checkbox"]'));
+      const counterEl = document.getElementById("checklistCounter");
+      const progressFill = document.getElementById("checklistProgressFill");
+      const resetBtn = document.getElementById("resetChecklistBtn");
+
+      function loadChecklist() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          checkboxes.forEach((cb) => {
+            cb.checked = Boolean(saved[cb.dataset.item]);
+          });
+        } catch {
+          // Ignore storage errors
+        }
+        syncChecklistUI();
+      }
+
+      function saveChecklist() {
+        const state = {};
+        checkboxes.forEach((cb) => {
+          state[cb.dataset.item] = cb.checked;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore storage errors
+        }
+      }
+
+      function syncChecklistUI() {
+        let done = 0;
+        checkboxes.forEach((cb) => {
+          const label = cb.closest("label");
+          if (cb.checked) done += 1;
+          if (label) label.classList.toggle("checked", cb.checked);
+        });
+        counterEl.textContent = `${done} of ${checkboxes.length} complete`;
+        progressFill.style.width = `${(done / checkboxes.length) * 100}%`;
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          saveChecklist();
+          syncChecklistUI();
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        checkboxes.forEach((cb) => (cb.checked = false));
+        saveChecklist();
+        syncChecklistUI();
+      });
+
+      loadChecklist();
+    })();
+  </script>
+</body>
+</html>
